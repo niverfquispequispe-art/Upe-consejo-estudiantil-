@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tu voto construye el cambio</title>
+
+  <!-- Tipografía moderna -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      height:100vh;
+      overflow:hidden;
+      background:linear-gradient(270deg,#1a2a6c,#b21f1f,#fdbb2d);
+      background-size:600% 600%;
+      animation:bgFlow 15s ease infinite;
+      color:#fff;
+    }
+
+    @keyframes bgFlow{
+      0%{background-position:0% 50%}
+      50%{background-position:100% 50%}
+      100%{background-position:0% 50%}
+    }
+
+    .screen{
+      position:absolute;
+      width:100%;
+      height:100%;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      flex-direction:column;
+      text-align:center;
+      padding:20px;
+      transition:opacity 1s ease, transform 1s ease;
+    }
+
+    .hidden{
+      opacity:0;
+      pointer-events:none;
+      transform:scale(1.1);
+    }
+
+    h1{
+      font-size:3.6rem;
+      font-weight:800;
+      text-transform:uppercase;
+      letter-spacing:4px;
+      background:linear-gradient(90deg,#fff,#ffeb3b,#ff5722,#fff);
+      background-size:300% 300%;
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      animation:gradientText 4s ease infinite, glow 2s infinite alternate, float 4s ease-in-out infinite;
+    }
+
+    h2{
+      font-size:2.8rem;
+      margin-bottom:30px;
+      font-weight:800;
+      letter-spacing:4px;
+      text-transform:uppercase;
+      background:linear-gradient(90deg,#ffffff,#ffeb3b,#ff5722,#00e5ff,#ffffff);
+      background-size:400% 400%;
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      animation:colorShift 5s ease infinite;
+      text-shadow:0 0 25px rgba(255,255,255,0.8);
+    }
+
+    @keyframes colorShift{
+      0%{background-position:0% 50%}
+      50%{background-position:100% 50%}
+      100%{background-position:0% 50%}
+    }
+
+    @keyframes glow{
+      from{text-shadow:0 0 15px #fff,0 0 30px #ffeb3b}
+      to{text-shadow:0 0 30px #fff,0 0 60px #ff5722}
+    }
+
+    @keyframes gradientText{
+      0%{background-position:0% 50%}
+      50%{background-position:100% 50%}
+      100%{background-position:0% 50%}
+    }
+
+    @keyframes pulseText{
+      0%,100%{transform:scale(1)}
+      50%{transform:scale(1.08)}
+    }
+      to{text-shadow:0 0 25px #fff,0 0 50px #ff5722}
+    }
+
+    @keyframes float{
+      0%,100%{transform:translateY(0)}
+      50%{transform:translateY(-15px)}
+    }
+
+    @keyframes slideDown{
+      from{opacity:0;transform:translateY(-40px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+
+    /* Cards */
+    .cards{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:18px;
+      width:100%;
+      max-width:420px;
+    }
+
+    .card{
+      background:rgba(255,255,255,0.18);
+      backdrop-filter:blur(14px);
+      border-radius:20px;
+      padding:18px;
+      box-shadow:0 20px 40px rgba(0,0,0,.4);
+      animation:cardUp 1s ease forwards;
+      transition:transform .5s, box-shadow .5s;
+    }
+
+    .card:hover{
+      transform:translateY(-12px) scale(1.05) rotate(-1deg);
+      box-shadow:0 30px 60px rgba(0,0,0,.6);
+    }
+
+    @keyframes cardUp{
+      from{opacity:0;transform:translateY(30px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+
+    .card h3{
+      font-size:1.35rem;
+      font-weight:800;
+      text-transform:uppercase;
+      letter-spacing:3px;
+      color:#fff;
+      text-shadow:0 0 10px #00e5ff,0 0 20px #00e5ff;
+      animation:letterMove 2.5s infinite alternate, glowName 2s infinite alternate;
+    }
+
+    @keyframes glowName{
+      from{text-shadow:0 0 10px #00e5ff,0 0 20px #00e5ff}
+      to{text-shadow:0 0 25px #00e5ff,0 0 45px #18ffff}
+    }
+
+    @keyframes letterMove{
+      from{letter-spacing:1px}
+      to{letter-spacing:4px}
+    }
+
+    .card p{
+      font-size:0.95rem;
+      opacity:.9;
+    }
+
+    /* Partículas tipo brillo */
+    .spark{
+      position:fixed;
+      width:6px;
+      height:6px;
+      background:white;
+      border-radius:50%;
+      animation:fall linear infinite;
+      opacity:.8;
+    }
+
+    @keyframes fall{
+      to{transform:translateY(110vh)}
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Pantalla 1 -->
+  <div class="screen" id="screen1">
+    <h1>✨ Gracias por escanear ✨</h1>
+  </div>
+
+  <!-- Pantalla 2 -->
+  <div class="screen hidden" id="screen2">
+    <h2>Tu voto construye el cambio</h2>
+
+    <div class="cards">
+      <div class="card">
+        <h3>Esabet Ramíres Mendoza</h3>
+        <p>Presidenta</p>
+      </div>
+      <div class="card">
+        <h3>Alexander Yujra Cora</h3>
+        <p>Vicepresidente</p>
+      </div>
+      <div class="card">
+        <h3>Oliver Diego Aruata Miranda</h3>
+        <p>Secretario</p>
+      </div>
+      <div class="card">
+        <h3>Ruth Nayeli Pereyra Apaza</h3>
+        <p>Tesorera</p>
+      </div>
+      <div class="card">
+        <h3>Iván Edwin Aruata Cuenta</h3>
+        <p>Delegado de Deportes</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Cambio automático de pantalla
+    setTimeout(()=>{
+      screen1.classList.add('hidden');
+      screen2.classList.remove('hidden');
+    },1500);
+
+    // Brillos animados
+    function spark(){
+      const s=document.createElement('div');
+      s.className='spark';
+      s.style.left=Math.random()*100+'vw';
+      s.style.animationDuration=(Math.random()*3+2)+'s';
+      document.body.appendChild(s);
+      setTimeout(()=>s.remove(),5000);
+    }
+
+    setInterval(spark,120);
+  </script>
+
+</body>
+</html>
